@@ -1,13 +1,13 @@
-diff --git a/profile.js b/profile.js
-index eeefeb2..0040532 100644
---- a/profile.js
-+++ b/profile.js
+diff --git a/score.js b/score.js
+index e1c8e6c..4cd3063 100644
+--- a/score.js
++++ b/score.js
 @@ -1,6 +1,6 @@
- // API contract: a profile contains a numeric userId.
- function getProfile() {
--  return { userId: 42 };
-+  return { id: 42 };
+ // Contract: getScore returns a number.
+ function getScore() {
+-  return 42;
++  return "42";
  }
  
- module.exports = { getProfile };
+ module.exports = { getScore };
 \ No newline at end of file

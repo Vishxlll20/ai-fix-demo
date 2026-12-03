@@ -2,26 +2,26 @@
 > ai-fix-demo@1.0.0 test
 > jest --runInBand
 
-FAIL ./profile.test.js
-  ✕ a profile includes the user's ID (1 ms)
-
-  ● a profile includes the user's ID
+FAIL ./score.test.js
+  ● getScore returns the number 42
 
     expect(received).toBe(expected) // Object.is equality
 
     Expected: 42
-    Received: undefined
+    Received: "42"
 
       2 |
-      3 | test("a profile includes the user's ID", () => {
-    > 4 |   expect(getProfile().userId).toBe(42);
-        |                               ^
+      3 | test("getScore returns the number 42", () => {
+    > 4 |   expect(getScore()).toBe(42);
+        |                      ^
       5 | });
 
-      at Object.toBe (profile.test.js:4:31)
+      at Object.toBe (score.test.js:4:22)
 
-Test Suites: 1 failed, 1 total
-Tests:       1 failed, 1 total
+PASS ./profile.test.js
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 1 passed, 2 total
 Snapshots:   0 total
-Time:        0.1 s, estimated 1 s
+Time:        0.106 s, estimated 1 s
 Ran all test suites.
