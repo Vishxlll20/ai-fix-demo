@@ -1,16 +1,28 @@
 {
-  "name": "ai-fix-demo",
+  "name": "ai-fix",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Review and verify a small Groq-proposed repair for a failing Jest assertion.",
   "scripts": {
-    "test": "jest --runInBand"
+    "test": "jest --runInBand",
+    "repair": "node diagnose.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
+    "ai-fix": "file:ai-fix-1.0.0.tgz",
     "jest": "^30.5.2"
+  },
+  "bin": {
+    "ai-fix": "bin/ai-fix.cjs"
+  },
+  "files": [
+    "bin/ai-fix.cjs",
+    "src/*.cjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
   }
 }
