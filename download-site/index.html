@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e14"><meta name="description" content="Download AI Fix and watch the 30-second guide to repairing Jest tests from your terminal.">
+<title>AI Fix — Jest test repair</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/vendor/three.min.js"></script><script defer src="assets/vendor/gsap.min.js"></script><script defer src="assets/vendor/lenis.min.js"></script><script defer src="motion.js"></script>
+</head><body>
+<header><a href="#" class="logo" aria-label="AI Fix home"><b aria-hidden="true" class="symbol"></b>AI Fix</a><nav><a href="#case">Case study</a><a href="#install">Installation</a><button id="motion" hidden>Pause motion</button></nav></header>
+<main>
+<section class="hero">
+<div class="intro"><p class="eyebrow">Jest repair CLI <span>/</span> v1.0.0</p>
+<h1>From a failing test<br><em>to a verified fix.</em></h1>
+<p class="lede">Get a source edit grounded in your Jest failure. Review the diff in your terminal, approve it, and rerun the entire suite.</p>
+<div class="actions"><a class="primary" href="ai-fix-1.0.0.tgz" download>Download AI Fix</a><a class="watch" href="assets/ai-fix-install.mp4"><b aria-hidden="true">▶</b> Watch the repair <small>0:30</small></a></div>
+<p class="requirements">Node.js 22+ &nbsp; / &nbsp; JavaScript &amp; TypeScript &nbsp; / &nbsp; Local Jest</p></div>
+<div class="feature">
+<div class="art" aria-hidden="true"><div class="fallback"></div></div>
+<div class="film-caption"><p class="eyebrow">Terminal demo</p><h2>One invoice.<br>Two charges.</h2><p>Follow a billing retry from duplicate capture to passing tests.</p></div>
+<a class="film-play" href="assets/ai-fix-install.mp4" aria-label="Play the duplicate-charge repair demo"><span aria-hidden="true">▶</span> Play film · 0:30</a>
+</div>
+</section>
+<section id="case" class="case"><div><p class="eyebrow">Engineering case study</p><h2>A retry should be safe.</h2><p>In this simulated billing worker, the gateway deduplicates requests by key. The first attempt succeeds at the gateway, but its response never reaches the worker. A new attempt ID on retry makes the same invoice look like a new payment.</p></div>
+<div class="patch"><div class="patch-head">charge.js <span>Proposed edit</span></div><pre><del>− const key = invoice.tenant + ":" + attemptId;</del><ins>+ const key = invoice.tenant + ":" + invoice.id;</ins></pre><p>The approved edit gives each tenant’s invoice a stable key. All three Jest checks pass: retry after timeout, separate tenants, and separate invoices.</p></div></section>
+<section id="install"><div class="section-head"><p class="eyebrow">Installation</p><h2>Run it locally.</h2><p>After downloading, open the folder containing your Jest project’s <code>package.json</code>.</p></div>
+<div class="steps">
+<article><h3>Install the package</h3><p>Windows PowerShell</p><pre>npm.cmd install --save-dev "$env:USERPROFILE/Downloads/ai-fix-1.0.0.tgz"</pre><p>macOS or Linux</p><pre>npm install --save-dev ~/Downloads/ai-fix-1.0.0.tgz</pre></article>
+<article><h3>Connect Groq</h3><p>For repair suggestions, set <code>GROQ_API_KEY</code> in your terminal environment or your project’s private <code>.env</code> file.</p></article>
+<article><h3>Run and review</h3><pre>npx ai-fix</pre><p>In Windows PowerShell, you can use <code>npx.cmd ai-fix</code>.</p><p>A passing suite exits immediately. On failure, AI Fix sends Groq the selected assertion, test and source contents, and their relevant Git diff. Use <code>npx ai-fix --dry-run</code> for a preview.</p></article>
+<article><h3>Which failures can it repair?</h3><p>AI Fix handles Jest assertions in JavaScript and TypeScript projects when one source edit can resolve the failure. It reruns the whole suite after approval. Infrastructure failures, ambiguous requirements, and changes spanning multiple services need a developer’s investigation.</p></article>
+</div></section></main>
+<footer><span class="logo"><b aria-hidden="true" class="symbol"></b>AI Fix</span><a href="#install">Installation guide</a></footer>
+<dialog id="cinema" aria-labelledby="guide-title"><div class="bar"><h2 id="guide-title">Repairing a duplicate charge</h2><button id="close" aria-label="Close installation guide">Close ×</button></div><video controls playsinline preload="none" src="assets/ai-fix-install.mp4" aria-label="Animated package download and recorded Jest terminal demo"></video><p>30 seconds · Recorded terminal output · Mock Groq response</p></dialog>
+</body></html>
