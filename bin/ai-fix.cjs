@@ -15,7 +15,7 @@ async function main(args) {
   const project = loadProject();
   const {root} = project;
   const initial = runJest(project);
-  if (initial.passed) { console.log('All tests pass'); return 0; }
+  if (initial.passed) { console.log('All tests passed.'); return 0; }
   const {suite,assertion} = failedAssertion(initial.suites);
   const relative = name => path.relative(root,name).split(path.sep).join('/');
   const test = relative(suite.name);
@@ -50,7 +50,7 @@ async function main(args) {
     catch (restore) { throw Error(`${error.message} Automatic restoration could not be completed: ${restore.message}`); }
     throw Error(`${error.message} Restored the original source.`);
   }
-  console.log('All tests pass');
+  console.log('All tests passed.');
   return 0;
 }
 
