@@ -66,7 +66,7 @@
       const knot = new THREE.Group();
       scene.add(knot);
       const positions = [], colors = [];
-      const lilac = new THREE.Color('#fb8846'), green = new THREE.Color('#65dcf4');
+      const lilac = new THREE.Color('#fb8846'), green = new THREE.Color('#55d9f4');
       const color = new THREE.Color();
       const tau = Math.PI * 2;
       for (let rib = 0; rib < 168; rib++) {
