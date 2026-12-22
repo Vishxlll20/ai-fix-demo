@@ -1,6 +1,6 @@
-// Contract: getScore returns a number.
+// Contract: getScore returns a string.
 function getScore() {
-  return 42;
+  return "42";
 }
 
 module.exports = { getScore };
