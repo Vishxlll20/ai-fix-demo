@@ -1,7 +1,7 @@
 (() => {
   const guide = document.querySelector('#cinema');
   const video = guide.querySelector('video');
-  const trigger = document.querySelector('.watch');
+  let opener = document.querySelector('.watch');
   const toggle = document.querySelector('#motion');
   const art = document.querySelector('.art');
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,6 +43,7 @@
   for (const link of document.querySelectorAll('.watch, .film-play')) link.addEventListener('click', event => {
     if (!guide.showModal) return;
     event.preventDefault();
+    opener = link;
     guide.showModal();
     refresh();
     video.currentTime = 0;
@@ -50,7 +51,7 @@
   });
   guide.querySelector('#close').addEventListener('click', () => guide.close());
   guide.addEventListener('click', event => { if (event.target === guide) guide.close(); });
-  guide.addEventListener('close', () => { video.pause(); trigger.focus(); refresh(); });
+  guide.addEventListener('close', () => { video.pause(); opener.focus(); refresh(); });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) video.pause();
     refresh();
