@@ -28,7 +28,7 @@
     cancelAnimationFrame(frame);
     last = performance.now();
     animate(last);
-    if (guide.open || !moving) scroll?.stop();
+    if (guide.open || !moving || document.hidden) scroll?.stop();
     else scroll?.start();
   }
 
