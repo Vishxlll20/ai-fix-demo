@@ -110,6 +110,7 @@
         pointerX = (event.clientX / innerWidth - .5) * .22;
         pointerY = (event.clientY / innerHeight - .5) * .16;
       });
+      document.querySelector('.hero').addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
     } catch { /* Keep the CSS illustration on devices without WebGL. */ }
   }
   setMotion(moving);
