@@ -61,7 +61,6 @@
   if (window.THREE) {
     try {
       const renderer = new THREE.WebGLRenderer({alpha:true,antialias:true});
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 50);
       const knot = new THREE.Group();
@@ -95,6 +94,8 @@
       function resize() {
         const {width,height} = art.getBoundingClientRect();
         if (!width || !height) return;
+        const pixelRatio = Math.min(devicePixelRatio, 1.75);
+        if (renderer.getPixelRatio() !== pixelRatio) renderer.setPixelRatio(pixelRatio);
         camera.aspect = width / Math.max(height,1);
         camera.position.z = 6.65 / Math.min(1,camera.aspect);
         camera.updateProjectionMatrix();
@@ -105,6 +106,7 @@
       resize();
       art.querySelector('.fallback').hidden = true;
       new ResizeObserver(resize).observe(art);
+      window.addEventListener('resize', resize);
       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(art);
       document.querySelector('.hero').addEventListener('pointermove', event => {
         if (!moving) return;
