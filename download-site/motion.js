@@ -94,6 +94,7 @@
       };
       function resize() {
         const {width,height} = art.getBoundingClientRect();
+        if (!width || !height) return;
         camera.aspect = width / Math.max(height,1);
         camera.position.z = 6.65 / Math.min(1,camera.aspect);
         camera.updateProjectionMatrix();
