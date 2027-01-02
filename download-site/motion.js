@@ -107,8 +107,9 @@
       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh(); }).observe(art);
       document.querySelector('.hero').addEventListener('pointermove', event => {
         if (!moving) return;
-        pointerX = (event.clientX / innerWidth - .5) * .22;
-        pointerY = (event.clientY / innerHeight - .5) * .16;
+        const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+        pointerX = ((event.clientX - left) / width - .5) * .22;
+        pointerY = ((event.clientY - top) / height - .5) * .16;
       });
       document.querySelector('.hero').addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
     } catch { /* Keep the CSS illustration on devices without WebGL. */ }
